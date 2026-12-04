@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KarFlex</string>
+    <string name="app_name_html">Kar<font color="#F97316">Flex</font></string>
+
+    <!-- Login -->
+    <string name="label_username">Username</string>
+    <string name="hint_username">Enter username</string>
+    <string name="label_password">Password</string>
+    <string name="hint_password">Enter password</string>
+    <string name="btn_login">Login</string>
+    <string name="login_no_account">Don\'t have an account? <b><font color="#0F1E36">Register here!</font></b></string>
+
+    <!-- Register -->
+    <string name="register_title">Register</string>
+    <string name="hint_reg_username">Enter unique username</string>
+    <string name="hint_reg_password">Min. 6 characters</string>
+    <string name="label_phone">Phone Number</string>
+    <string name="hint_phone">Min. 10 digits (e.g. 081234567890)</string>
+    <string name="btn_register">Register</string>
+    <string name="register_has_account">Already has an account? <b><font color="#F97316">Log in here</font></b></string>
+
+    <!-- OTP -->
+    <string name="otp_title">OTP Verification</string>
+    <string name="otp_info">Enter the 4-digit OTP Code sent via SMS to</string>
+    <string name="label_otp_code">OTP Code</string>
+    <string name="hint_otp">Enter 4-digit OTP</string>
+    <string name="btn_verify">Verify</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_browse">Browse</string>
+    <string name="nav_my_rental">My Rental</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Vehicle -->
+    <string name="status_available">Available</string>
+    <string name="status_rented">Rented</string>
+    <string name="format_price_per_day">%1$s / day</string>
+
+    <!-- Vehicle detail -->
+    <string name="label_type">Type</string>
+    <string name="label_transmission">Transmission</string>
+    <string name="label_description">Description</string>
+    <string name="label_duration_days">Duration (Days)</string>
+    <string name="hint_duration">Enter rental duration in days</string>
+    <string name="btn_rent_vehicle">Rent Vehicle</string>
+    <string name="msg_vehicle_rented">This vehicle is currently rented out.</string>
+
+    <!-- My Rental -->
+    <string name="my_rental_title">My Rental</string>
+    <string name="btn_update">Update</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="format_start_date">Start Date: %1$s</string>
+    <string name="format_duration_days">Duration: %1$d Days</string>
+    <string name="label_new_duration">New Duration (Days)</string>
+    <string name="hint_new_duration">Enter new duration</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_cancel_edit">Cancel</string>
+    <string name="empty_rental_title">No active rentals</string>
+    <string name="empty_rental_message">Browse vehicles and rent one to see it here.</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profile</string>
+    <string name="label_username_caps">Username</string>
+    <string name="label_phone_caps">Phone Number</string>
+    <string name="btn_rental_history">Rental History</string>
+    <string name="btn_store_location">Store Location</string>
+    <string name="btn_logout">Logout</string>
+
+    <!-- Rental history -->
+    <string name="history_title">Rental History</string>
+    <string name="hint_search_vehicle">Search by vehicle name...</string>
+    <string name="status_active">Active</string>
+    <string name="status_completed">Completed</string>
+    <string name="format_history_start">Start: %1$s</string>
+    <string name="format_history_duration">%1$d Days</string>
+    <string name="empty_history_title">No rental history</string>
+    <string name="empty_history_message">Your past and present rentals will appear here.</string>
+
+    <!-- Store location -->
+    <string name="cd_map">Map showing KarFlex store location</string>
+    <string name="store_location_title">Store Location</string>
+    <string name="map_marker_name">KarFlex</string>
+    <string name="map_marker_coordinates">-6.201733, 106.781592</string>
+
+    <!-- Dialog -->
+    <string name="dialog_cancel_title">Cancel Rental</string>
+    <string name="dialog_cancel_message">Are you sure you want to cancel this rental? This action will delete the rental record.</string>
+    <string name="btn_no">No</string>
+    <string name="btn_yes">Yes</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_logo">KarFlex logo</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_toggle_password">Show or hide password</string>
+    <string name="cd_vehicle_image">Vehicle image</string>
+    <string name="cd_search">Search</string>
+    <string name="cd_map_pin">KarFlex store location pin</string>
+
+    <!-- Messages (Toast) -->
+    <string name="msg_username_required">Username must be filled</string>
+    <string name="msg_password_required">Password must be filled</string>
+    <string name="msg_all_fields_required">All fields must be filled</string>
+    <string name="msg_username_not_registered">Username is not registered</string>
+    <string name="msg_password_incorrect">Incorrect password</string>
+    <string name="msg_username_taken">Username is already registered</string>
+    <string name="msg_password_min_length">Password must be at least 6 characters</string>
+    <string name="msg_phone_digits_only">Phone number must contain digits only</string>
+    <string name="msg_phone_min_length">Phone number must be at least 10 digits</string>
+    <string name="msg_register_success">Registration successful. Please log in.</string>
+    <string name="msg_register_failed">Registration failed. Please try again.</string>
+    <string name="msg_sms_permission_required">SMS permission is required to send the OTP code</string>
+    <string name="msg_sms_failed">Failed to send the OTP SMS</string>
+    <string name="msg_otp_sent">OTP code sent via SMS</string>
+    <string name="msg_otp_required">OTP code must be filled</string>
+    <string name="msg_otp_invalid">Invalid OTP code</string>
+    <string name="msg_fetch_failed">Failed to fetch vehicle data. Check your internet connection.</string>
+
+
+</resources>

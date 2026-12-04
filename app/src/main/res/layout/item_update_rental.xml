@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="12dp"
+    android:orientation="vertical">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/slate_100" />
+
+    <TextView
+        android:id="@+id/tvUpdateLabel"
+        style="@style/KarFlex.Text.Label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:labelFor="@+id/etUpdateDuration"
+        android:text="@string/label_new_duration" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/etUpdateDuration"
+            style="@style/KarFlex.Input"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="@string/hint_new_duration"
+            android:imeOptions="actionDone"
+            android:inputType="number"
+            android:maxLength="4" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnSaveDuration"
+            style="@style/KarFlex.Button.Secondary.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/input_min_height"
+            android:layout_marginStart="8dp"
+            android:text="@string/btn_save" />
+    </LinearLayout>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnCancelEdit"
+        style="@style/KarFlex.Button.Neutral.Small"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/button_height_small"
+        android:layout_marginTop="8dp"
+        android:text="@string/btn_cancel_edit" />
+</LinearLayout>

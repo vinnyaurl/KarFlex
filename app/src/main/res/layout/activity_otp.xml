@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rootOtp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:id="@+id/tvOtpTitle"
+            style="@style/KarFlex.Text.Headline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/otp_title" />
+
+        <TextView
+            android:id="@+id/tvOtpInfo"
+            style="@style/KarFlex.Text.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/otp_info" />
+
+        <TextView
+            android:id="@+id/tvOtpPhone"
+            style="@style/KarFlex.Text.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/space_2xl"
+            android:textColor="@color/slate_900"
+            android:textStyle="bold"
+            tools:text="081234567890" />
+
+        <TextView
+            style="@style/KarFlex.Text.Label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:labelFor="@+id/etOtp"
+            android:text="@string/label_otp_code" />
+
+        <EditText
+            android:id="@+id/etOtp"
+            style="@style/KarFlex.Input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:hint="@string/hint_otp"
+            android:imeOptions="actionDone"
+            android:inputType="number"
+            android:letterSpacing="0.3"
+            android:maxLength="4"
+            android:textColor="@color/navy_900"
+            android:textSize="@dimen/text_title"
+            android:textStyle="bold" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnVerify"
+            style="@style/KarFlex.Button.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/button_height"
+            android:layout_marginTop="@dimen/space_xl"
+            android:text="@string/btn_verify" />
+    </LinearLayout>
+</ScrollView>

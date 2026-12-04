@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootRegister"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvRegisterTitle"
+                style="@style/KarFlex.Text.Headline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_2xl"
+                android:text="@string/register_title" />
+
+            <TextView
+                style="@style/KarFlex.Text.Label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:labelFor="@+id/etRegUsername"
+                android:text="@string/label_username" />
+
+            <EditText
+                android:id="@+id/etRegUsername"
+                style="@style/KarFlex.Input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autofillHints="username"
+                android:hint="@string/hint_reg_username"
+                android:imeOptions="actionNext"
+                android:inputType="text" />
+
+            <TextView
+                style="@style/KarFlex.Text.Label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_lg"
+                android:labelFor="@+id/etRegPassword"
+                android:text="@string/label_password" />
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <EditText
+                    android:id="@+id/etRegPassword"
+                    style="@style/KarFlex.Input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autofillHints="newPassword"
+                    android:hint="@string/hint_reg_password"
+                    android:imeOptions="actionNext"
+                    android:inputType="textPassword"
+                    android:paddingEnd="48dp" />
+
+                <ImageButton
+                    android:id="@+id/btnToggleRegPassword"
+                    android:layout_width="@dimen/icon_button_size"
+                    android:layout_height="@dimen/icon_button_size"
+                    android:layout_gravity="end|center_vertical"
+                    android:layout_marginEnd="4dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/cd_toggle_password"
+                    android:padding="10dp"
+                    android:src="@drawable/ic_visibility"
+                    app:tint="@color/slate_400" />
+            </FrameLayout>
+
+            <TextView
+                style="@style/KarFlex.Text.Label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_lg"
+                android:labelFor="@+id/etPhone"
+                android:text="@string/label_phone" />
+
+            <EditText
+                android:id="@+id/etPhone"
+                style="@style/KarFlex.Input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autofillHints="phone"
+                android:hint="@string/hint_phone"
+                android:imeOptions="actionDone"
+                android:inputType="phone" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnRegister"
+                style="@style/KarFlex.Button.Secondary"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/button_height"
+                android:layout_marginTop="@dimen/space_2xl"
+                android:text="@string/btn_register" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvGoToLogin"
+            android:minHeight="48dp"
+            android:gravity="center"
+            style="@style/KarFlex.Text.Link"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clickable="true"
+            android:focusable="true"
+            android:paddingTop="@dimen/space_lg"
+            android:paddingBottom="@dimen/space_sm"
+            android:text="@string/register_has_account" />
+    </LinearLayout>
+</ScrollView>

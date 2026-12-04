@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardVehicle"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="14dp"
+    android:background="@drawable/bg_card"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="14dp">
+
+    <ImageView
+        android:id="@+id/ivVehicle"
+        android:layout_width="@dimen/image_vehicle_width"
+        android:layout_height="@dimen/image_vehicle_height"
+        android:background="@drawable/bg_image_placeholder"
+        android:clipToOutline="true"
+        android:contentDescription="@string/cd_vehicle_image"
+        android:scaleType="centerCrop"
+        tools:src="@drawable/ic_directions_car" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvVehicleBrand"
+                style="@style/KarFlex.Text.Overline"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                tools:text="Toyota" />
+
+            <TextView
+                android:id="@+id/tvVehicleStatus"
+                style="@style/KarFlex.Text.Status.Available"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="@string/status_available" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvVehicleName"
+            style="@style/KarFlex.Text.CardTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            tools:text="Avanza Veloz" />
+
+        <TextView
+            android:id="@+id/tvVehicleTransmission"
+            style="@style/KarFlex.Text.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            tools:text="Automatic" />
+
+        <TextView
+            android:id="@+id/tvVehiclePrice"
+            style="@style/KarFlex.Text.Price"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            tools:text="Rp 450.000 / day" />
+    </LinearLayout>
+</LinearLayout>
