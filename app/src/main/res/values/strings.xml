@@ -124,4 +124,9 @@
     <string name="msg_vehicle_not_found">Vehicle not found</string>
     <string name="msg_vehicle_already_rented">This vehicle has just been rented out</string>
     <string name="msg_not_logged_in">Please log in first</string>
+
+    <string name="msg_update_success">Rental duration updated</string>
+    <string name="msg_update_failed">Failed to update the rental</string>
+    <string name="msg_cancel_success">Rental cancelled</string>
+    <string name="msg_cancel_failed">Failed to cancel the rental</string>
 </resources>
