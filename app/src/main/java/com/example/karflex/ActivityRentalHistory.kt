@@ -7,6 +7,7 @@ import androidx.core.widget.doAfterTextChanged
 import com.example.karflex.adapter.RentalHistoryAdapter
 import com.example.karflex.data.DatabaseHelper
 import com.example.karflex.databinding.ActivityRentalHistoryBinding
+import com.example.karflex.util.InsetsUtil
 import com.example.karflex.util.SessionManager
 
 class ActivityRentalHistory : AppCompatActivity() {
@@ -18,8 +19,11 @@ class ActivityRentalHistory : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        InsetsUtil.setupEdgeToEdge(this, darkStatusIcons = true)
         binding = ActivityRentalHistoryBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        InsetsUtil.applySystemBarsPadding(binding.headerHistory, bottom = false, sides = false)
+        InsetsUtil.applySystemBarsPadding(binding.rvRentalHistory, top = false, sides = false)  // kartu terakhir tidak tertutup nav bar
 
         db = DatabaseHelper(this)
         session = SessionManager(this)

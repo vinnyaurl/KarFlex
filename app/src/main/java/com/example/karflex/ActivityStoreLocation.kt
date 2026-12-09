@@ -3,6 +3,7 @@ package com.example.karflex
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import com.example.karflex.databinding.ActivityStoreLocationBinding
+import com.example.karflex.util.InsetsUtil
 import org.osmdroid.config.Configuration
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.util.GeoPoint
@@ -25,9 +26,11 @@ class ActivityStoreLocation : AppCompatActivity() {
 
 
         configureOsmdroid()
-
+        InsetsUtil.setupEdgeToEdge(this, darkStatusIcons = false)
         binding = ActivityStoreLocationBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        InsetsUtil.applySystemBarsPadding(binding.appBarLocation, bottom = false, sides = false)
+        InsetsUtil.applySystemBarsPadding(binding.rootStoreLocation, top = false)   // tombol zoom tidak tertutup nav bar
 
         binding.toolbarLocation.setNavigationOnClickListener { finish() }
 

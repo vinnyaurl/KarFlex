@@ -6,6 +6,7 @@ import android.view.View
 import androidx.fragment.app.Fragment
 import com.example.karflex.data.DatabaseHelper
 import com.example.karflex.databinding.FragmentProfileBinding
+import com.example.karflex.util.InsetsUtil
 import com.example.karflex.util.SessionManager
 
 class ProfileFragment : Fragment(R.layout.fragment_profile) {
@@ -19,7 +20,7 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentProfileBinding.bind(view)
-
+        InsetsUtil.applySystemBarsPadding(binding.tvProfileTitle, bottom = false, sides = false)
         db = DatabaseHelper(requireContext())
         session = SessionManager(requireContext())
 

@@ -10,6 +10,7 @@ import androidx.core.content.ContextCompat
 import com.example.karflex.data.DatabaseHelper
 import com.example.karflex.databinding.ActivityLoginBinding
 import com.example.karflex.model.User
+import com.example.karflex.util.InsetsUtil
 import com.example.karflex.util.SmsHelper
 import com.example.karflex.util.ViewUtils
 import com.example.karflex.util.showToast
@@ -33,9 +34,10 @@ class ActivityLogin : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        InsetsUtil.setupEdgeToEdge(this, darkStatusIcons = true)
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
+        InsetsUtil.applySystemBarsPadding(binding.rootLogin, includeIme = true)
         db = DatabaseHelper(this)
 
         binding.btnTogglePassword.setOnClickListener {

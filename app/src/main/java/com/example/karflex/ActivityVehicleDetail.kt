@@ -10,6 +10,7 @@ import com.example.karflex.model.Vehicle
 import com.example.karflex.util.DateUtils
 import com.example.karflex.util.DurationValidator
 import com.example.karflex.util.FormatUtils
+import com.example.karflex.util.InsetsUtil
 import com.example.karflex.util.SessionManager
 import com.example.karflex.util.showToast
 
@@ -25,9 +26,10 @@ class ActivityVehicleDetail : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        InsetsUtil.setupEdgeToEdge(this, darkStatusIcons = true)
         binding = ActivityVehicleDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
+        InsetsUtil.applySystemBarsPadding(binding.rootVehicleDetail)
         db = DatabaseHelper(this)
 
         binding.btnBackDetail.setOnClickListener { finish() }

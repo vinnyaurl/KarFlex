@@ -4,24 +4,27 @@
     android:id="@+id/rootStoreLocation"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/slate_50"
+    android:background="@color/white"
     android:orientation="vertical">
 
-    <androidx.appcompat.widget.Toolbar
-        android:id="@+id/toolbarLocation"
+    <LinearLayout
+        android:id="@+id/appBarLocation"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
+        android:layout_height="wrap_content"
         android:background="@color/navy_900"
         android:elevation="4dp"
-        app:navigationContentDescription="@string/cd_back"
-        app:navigationIcon="@drawable/ic_arrow_back_white"
-        app:title="@string/store_location_title"
-        app:titleTextColor="@color/white" />
+        android:orientation="vertical">
 
-    <!--
-        Peta OpenStreetMap (osmdroid).
-        Koordinat: -6.201733, 106.781592 | Marker: "KarFlex"
-    -->
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbarLocation"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:navigationContentDescription="@string/cd_back"
+            app:navigationIcon="@drawable/ic_arrow_back_white"
+            app:title="@string/store_location_title"
+            app:titleTextColor="@color/white" />
+    </LinearLayout>
+
     <org.osmdroid.views.MapView
         android:id="@+id/mapView"
         android:layout_width="match_parent"

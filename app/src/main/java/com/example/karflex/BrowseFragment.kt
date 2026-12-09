@@ -12,6 +12,7 @@ import com.example.karflex.adapter.VehicleAdapter
 import com.example.karflex.data.DatabaseHelper
 import com.example.karflex.databinding.FragmentBrowseBinding
 import com.example.karflex.model.Vehicle
+import com.example.karflex.util.InsetsUtil
 import com.example.karflex.util.showToast
 import org.json.JSONArray
 import org.json.JSONException
@@ -34,6 +35,7 @@ class BrowseFragment : Fragment(R.layout.fragment_browse) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentBrowseBinding.bind(view)
+        InsetsUtil.applySystemBarsPadding(binding.headerBrowse, bottom = false, sides = false)
         db = DatabaseHelper(requireContext())
 
         adapter = VehicleAdapter { vehicle ->

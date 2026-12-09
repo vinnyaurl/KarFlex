@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import com.example.karflex.databinding.ActivityOtpBinding
+import com.example.karflex.util.InsetsUtil
 import com.example.karflex.util.SessionManager
 import com.example.karflex.util.showToast
 
@@ -21,9 +22,10 @@ class ActivityOTP : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        InsetsUtil.setupEdgeToEdge(this, darkStatusIcons = true)
         binding = ActivityOtpBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
+        InsetsUtil.applySystemBarsPadding(binding.rootOtp, includeIme = true)
         userId = intent.getIntExtra(EXTRA_USER_ID, SessionManager.NO_USER)
         expectedOtp = intent.getStringExtra(EXTRA_OTP)
         val phone = intent.getStringExtra(EXTRA_PHONE).orEmpty()
