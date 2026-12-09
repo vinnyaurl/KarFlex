@@ -12,6 +12,7 @@ import com.example.karflex.databinding.DialogCancelRentalBinding
 import com.example.karflex.databinding.FragmentMyRentalBinding
 import com.example.karflex.model.RentalItem
 import com.example.karflex.util.DurationValidator
+import com.example.karflex.util.InsetsUtil
 import com.example.karflex.util.SessionManager
 import com.example.karflex.util.showToast
 
@@ -27,7 +28,7 @@ class MyRentalFragment : Fragment(R.layout.fragment_my_rental) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentMyRentalBinding.bind(view)
-
+        InsetsUtil.applySystemBarsPadding(binding.tvMyRentalTitle, bottom = false, sides = false)
         db = DatabaseHelper(requireContext())
         session = SessionManager(requireContext())
 

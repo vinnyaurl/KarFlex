@@ -5,6 +5,7 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import com.example.karflex.data.DatabaseHelper
 import com.example.karflex.databinding.ActivityRegisterBinding
+import com.example.karflex.util.InsetsUtil
 import com.example.karflex.util.ViewUtils
 import com.example.karflex.util.showToast
 
@@ -17,9 +18,9 @@ class ActivityRegister : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityRegisterBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
+        InsetsUtil.setupEdgeToEdge(this, darkStatusIcons = true)
         db = DatabaseHelper(this)
-
+        InsetsUtil.applySystemBarsPadding(binding.rootRegister, includeIme = true)
         binding.btnToggleRegPassword.setOnClickListener {
             ViewUtils.togglePasswordVisibility(binding.etRegPassword, binding.btnToggleRegPassword)
         }
