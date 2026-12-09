@@ -99,8 +99,13 @@ class BrowseFragment : Fragment(R.layout.fragment_browse) {
 
     private fun loadVehiclesFromDb() {
         if (_binding == null) return
-        db.refreshRentalStatuses()   // Active -> Completed jika sudah lewat masa sewa
-        adapter.submit(db.getAllVehicles(), db.getRentedVehicleIds())
+        db.refreshRentalStatuses()
+
+        val rentedIds = db.getRentedVehicleIds()
+
+        val sorted = db.getAllVehicles().sortedBy { it.vehicleId in rentedIds }
+
+        adapter.submit(sorted, rentedIds)
     }
 
     override fun onDestroyView() {
