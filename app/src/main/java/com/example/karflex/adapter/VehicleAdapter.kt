@@ -50,7 +50,6 @@ class VehicleAdapter(
             .centerCrop()
             .into(b.ivVehicle)
 
-        // Kendaraan sedang disewa -> kartu merah + status Rented
         if (isRented) {
             b.cardVehicle.setBackgroundResource(R.drawable.bg_card_rented)
             b.tvVehicleStatus.setBackgroundResource(R.drawable.bg_status_rented)

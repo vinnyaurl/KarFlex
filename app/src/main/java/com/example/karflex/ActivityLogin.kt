@@ -20,7 +20,6 @@ class ActivityLogin : AppCompatActivity() {
     private lateinit var binding: ActivityLoginBinding
     private lateinit var db: DatabaseHelper
 
-    /** User yang lolos validasi dan sedang menunggu izin SMS / pengiriman OTP. */
     private var pendingUser: User? = null
 
     private val smsPermissionLauncher =

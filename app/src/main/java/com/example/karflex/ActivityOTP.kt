@@ -30,7 +30,6 @@ class ActivityOTP : AppCompatActivity() {
         expectedOtp = intent.getStringExtra(EXTRA_OTP)
         val phone = intent.getStringExtra(EXTRA_PHONE).orEmpty()
 
-        // Halaman ini hanya valid jika dibuka dari proses login
         if (userId == SessionManager.NO_USER || expectedOtp == null) {
             finish()
             return
@@ -52,11 +51,9 @@ class ActivityOTP : AppCompatActivity() {
             return
         }
 
-        // OTP benar -> user resmi login
         SessionManager(this).saveUserId(userId)
 
         val intent = Intent(this, ActivityHome::class.java).apply {
-            // Bersihkan Login & OTP dari back stack
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
         }
         startActivity(intent)

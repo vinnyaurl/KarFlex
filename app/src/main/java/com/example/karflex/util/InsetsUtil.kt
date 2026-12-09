@@ -14,11 +14,6 @@ object InsetsUtil {
 
     private val navigationScrim = Color.argb(0x80, 0x1B, 0x1B, 0x1B)
 
-    /**
-     * Aktifkan edge-to-edge. Panggil SEBELUM setContentView().
-     * @param darkStatusIcons true = ikon status bar gelap (untuk latar terang),
-     *                        false = ikon putih (untuk header navy).
-     */
     fun setupEdgeToEdge(activity: ComponentActivity, darkStatusIcons: Boolean) {
         activity.enableEdgeToEdge(
             statusBarStyle = if (darkStatusIcons) {
@@ -30,16 +25,11 @@ object InsetsUtil {
         )
     }
 
-    /** Ganti warna ikon status bar saat sedang berjalan (dipakai saat pindah tab). */
     fun setStatusBarIconsDark(activity: Activity, dark: Boolean) {
         WindowCompat.getInsetsController(activity.window, activity.window.decorView)
             .isAppearanceLightStatusBars = dark
     }
 
-    /**
-     * Tambahkan inset system bar ke padding sebuah view.
-     * Padding bawaan dari XML tetap dipertahankan (inset ditambahkan, bukan menimpa).
-     */
     fun applySystemBarsPadding(
         view: View,
         top: Boolean = true,
@@ -64,7 +54,7 @@ object InsetsUtil {
                 startRight + if (sides) bars.right else 0,
                 startBottom + if (bottom) bars.bottom else 0
             )
-            insets   // tidak di-consume, supaya view lain tetap menerima inset
+            insets
         }
         ViewCompat.requestApplyInsets(view)
     }

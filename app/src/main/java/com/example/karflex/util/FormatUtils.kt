@@ -7,6 +7,5 @@ object FormatUtils {
     private val idFormat: NumberFormat =
         NumberFormat.getNumberInstance(Locale.forLanguageTag("id-ID"))
 
-    /** 90000 -> "IDR 90.000" */
     fun formatIdr(amount: Int): String = "IDR ${idFormat.format(amount)}"
 }

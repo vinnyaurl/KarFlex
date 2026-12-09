@@ -50,7 +50,6 @@ class BrowseFragment : Fragment(R.layout.fragment_browse) {
 
     override fun onResume() {
         super.onResume()
-        // Dipanggil juga saat kembali dari halaman lain, supaya warna kartu selalu terbaru
         loadVehiclesFromDb()
     }
 

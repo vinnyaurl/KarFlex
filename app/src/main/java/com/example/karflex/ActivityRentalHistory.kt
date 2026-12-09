@@ -33,7 +33,6 @@ class ActivityRentalHistory : AppCompatActivity() {
 
         binding.btnBackHistory.setOnClickListener { finish() }
 
-        // Filter langsung saat mengetik
         binding.etSearchHistory.doAfterTextChanged { loadHistory() }
     }
 
@@ -43,7 +42,6 @@ class ActivityRentalHistory : AppCompatActivity() {
     }
 
     private fun loadHistory() {
-        // Pastikan status Active/Completed sudah terbaru
         db.refreshRentalStatuses()
 
         val query = binding.etSearchHistory.text.toString()

@@ -15,7 +15,6 @@ fun Context.showToast(@StringRes messageRes: Int) {
 
 object ViewUtils {
 
-    /** Tampilkan/sembunyikan isi password sambil mengganti ikon mata. */
     fun togglePasswordVisibility(editText: EditText, toggleButton: ImageButton) {
         val isCurrentlyVisible =
             editText.transformationMethod is HideReturnsTransformationMethod
@@ -27,7 +26,7 @@ object ViewUtils {
             editText.transformationMethod = HideReturnsTransformationMethod.getInstance()
             toggleButton.setImageResource(R.drawable.ic_visibility_off)
         }
-        // Kursor tetap di akhir teks
+
         editText.setSelection(editText.text.length)
     }
 }

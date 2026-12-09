@@ -80,11 +80,6 @@ class DatabaseHelper(context: Context) :
         onCreate(db)
     }
 
-    // ======================================================================
-    // USERS
-    // ======================================================================
-
-    /** @return UserID baru, atau -1 jika gagal (misalnya username sudah ada). */
     fun registerUser(username: String, password: String, phoneNumber: String): Long {
         val values = ContentValues().apply {
             put("Username", username)
@@ -101,7 +96,6 @@ class DatabaseHelper(context: Context) :
         ).use { return it.moveToFirst() }
     }
 
-    /** @return User jika username + password cocok, selain itu null. */
     fun loginUser(username: String, password: String): User? {
         readableDatabase.rawQuery(
             "SELECT UserID, Username, Password, PhoneNumber FROM $TABLE_USERS " +
@@ -118,11 +112,6 @@ class DatabaseHelper(context: Context) :
         ).use { return if (it.moveToFirst()) cursorToUser(it) else null }
     }
 
-    // ======================================================================
-    // VEHICLE
-    // ======================================================================
-
-    /** Simpan hasil fetch JSON. Data yang sudah ada diperbarui (tidak dobel). */
     fun upsertVehicles(vehicles: List<Vehicle>) {
         val db = writableDatabase
         val sql = """
@@ -171,11 +160,6 @@ class DatabaseHelper(context: Context) :
         ).use { return if (it.moveToFirst()) cursorToVehicle(it) else null }
     }
 
-    // ======================================================================
-    // RENTALS
-    // ======================================================================
-
-    /** Ubah Active -> Completed untuk rental yang sudah melewati startDate + duration. */
     fun refreshRentalStatuses() {
         val db = writableDatabase
         val expiredIds = mutableListOf<Int>()
@@ -204,7 +188,6 @@ class DatabaseHelper(context: Context) :
         }
     }
 
-    /** Kendaraan yang sedang disewa (oleh siapa pun). Panggil refreshRentalStatuses() dulu. */
     fun getRentedVehicleIds(): Set<Int> {
         val ids = mutableSetOf<Int>()
         readableDatabase.rawQuery(
@@ -221,7 +204,6 @@ class DatabaseHelper(context: Context) :
         ).use { return it.moveToFirst() }
     }
 
-    /** @return RentalID baru, atau -1 jika gagal. Status awal selalu Active. */
     fun insertRental(vehicleId: Int, userId: Int, duration: Int, startDate: String): Long {
         val values = ContentValues().apply {
             put("VehicleID", vehicleId)
@@ -233,7 +215,6 @@ class DatabaseHelper(context: Context) :
         return writableDatabase.insert(TABLE_RENTALS, null, values)
     }
 
-    /** Rental Active milik satu user (untuk halaman My Rental). */
     fun getActiveRentals(userId: Int): List<RentalItem> {
         val list = mutableListOf<RentalItem>()
         readableDatabase.rawQuery(
@@ -245,10 +226,6 @@ class DatabaseHelper(context: Context) :
         return list
     }
 
-    /**
-     * Riwayat rental (Active + Completed), terbaru ke terlama.
-     * [query] memfilter berdasarkan nama kendaraan; kosong = semua.
-     */
     fun getRentalHistory(userId: Int, query: String = ""): List<RentalItem> {
         val list = mutableListOf<RentalItem>()
         readableDatabase.rawQuery(
@@ -260,7 +237,6 @@ class DatabaseHelper(context: Context) :
         return list
     }
 
-    /** @return jumlah baris yang berubah (1 = berhasil). */
     fun updateRentalDuration(rentalId: Int, newDuration: Int): Int {
         val values = ContentValues().apply { put("Duration", newDuration) }
         return writableDatabase.update(
@@ -268,16 +244,12 @@ class DatabaseHelper(context: Context) :
         )
     }
 
-    /** Hapus fisik dari database. @return jumlah baris yang terhapus. */
     fun deleteRental(rentalId: Int): Int {
         return writableDatabase.delete(
             TABLE_RENTALS, "RentalID = ?", arrayOf(rentalId.toString())
         )
     }
 
-    // ======================================================================
-    // CURSOR MAPPERS
-    // ======================================================================
 
     private val RENTAL_ITEM_SELECT =
         "SELECT r.RentalID, r.VehicleID, r.UserID, r.Duration, r.StartDate, r.Status, " +

@@ -10,14 +10,10 @@ object SmsHelper {
 
     private const val TAG = "KarFlexOTP"
 
-    /** 4 angka acak, termasuk yang diawali nol (contoh: "0427"). */
     fun generateOtp(): String = Random.nextInt(0, 10000).toString().padStart(4, '0')
 
-    /** @return true jika SMS berhasil dikirim ke jaringan. */
     @Suppress("DEPRECATION")
     fun sendOtp(context: Context, phoneNumber: String, otp: String): Boolean {
-        // Untuk testing di emulator (SMS tidak benar-benar sampai). HAPUS sebelum dikumpulkan.
-        Log.d(TAG, "OTP for $phoneNumber = $otp")
 
         return try {
             val smsManager: SmsManager =

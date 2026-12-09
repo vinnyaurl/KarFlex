@@ -33,22 +33,18 @@ class ActivityRegister : AppCompatActivity() {
         val password = binding.etRegPassword.text.toString()
         val phone = binding.etPhone.text.toString().trim()
 
-        // 1. Semua field wajib diisi
         if (username.isEmpty() || password.isEmpty() || phone.isEmpty()) {
             showToast(R.string.msg_all_fields_required)
             return
         }
-        // 2. Username harus unik
         if (db.isUsernameTaken(username)) {
             showToast(R.string.msg_username_taken)
             return
         }
-        // 3. Password minimal 6 karakter
         if (password.length < 6) {
             showToast(R.string.msg_password_min_length)
             return
         }
-        // 4. Nomor HP minimal 10 digit (dan hanya angka)
         if (!phone.all { it.isDigit() }) {
             showToast(R.string.msg_phone_digits_only)
             return

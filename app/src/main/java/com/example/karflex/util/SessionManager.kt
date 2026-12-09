@@ -11,7 +11,6 @@ class SessionManager(context: Context) {
         prefs.edit().putInt(KEY_USER_ID, userId).apply()
     }
 
-    /** @return UserID yang sedang login, atau [NO_USER] jika belum ada. */
     fun getUserId(): Int = prefs.getInt(KEY_USER_ID, NO_USER)
 
     fun isLoggedIn(): Boolean = getUserId() != NO_USER
